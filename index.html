@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ethon GTM Teardown - MSStrategies</title>
+<meta name="description" content="A self-initiated go-to-market teardown for ethon, built before applying for the GTM Manager role. Target accounts, cold outreach, a business case, and campaign copy." />
+<meta property="og:title" content="Ethon GTM Teardown - MSStrategies" />
+<meta property="og:description" content="I did a slice of the GTM Manager job before applying: target accounts, outreach, a business case, and campaign copy. The work, not the words." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#090e18; --bg2:#0b1320; --panel:#0e1726; --panel2:#14202f;
+  --line:#1e2c3d; --line-soft:#16222f;
+  --text:#eaf1f6; --text2:#c4d2de; --muted:#8298ab; --faint:#5a6c7d;
+  --teal:#5fc2b8; --teal-bright:#74d4c9; --teal-deep:#2f8f88; --teal-soft:rgba(95,194,184,.1);
+  --amber:#e3aa63; --amber-soft:rgba(227,170,99,.1);
+  --good:#4ec79a; --bad:#ef6a52;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'DM Mono','SFMono-Regular',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1100px 480px at 15% -8%,rgba(95,194,184,.07),transparent 60%),radial-gradient(900px 420px at 100% 0%,rgba(227,170,99,.05),transparent 55%);}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 28px}
+a{color:var(--teal);text-decoration:none}
+a:hover{color:var(--teal-bright)}
+
+/* header */
+header{display:flex;align-items:center;gap:14px;padding:22px 28px;max-width:920px;margin:0 auto;border-bottom:1px solid var(--line)}
+.ethon-mark{height:19px;opacity:.95}
+.divider{width:1px;height:22px;background:var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.byline{margin-left:auto;font-size:13px;color:var(--muted)}
+.byline b{color:var(--text)}
+
+/* hero */
+.hero{padding:64px 0 30px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);border:1px solid rgba(227,170,99,.4);background:var(--amber-soft);border-radius:999px;padding:5px 12px;margin-bottom:22px}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-bottom:20px}
+h1 .ac{color:var(--teal)}
+.lede{font-size:19px;color:var(--text2);max-width:680px}
+.honest{margin-top:22px;font-size:14px;color:var(--muted);border-left:2px solid var(--teal-deep);padding:4px 0 4px 16px;max-width:680px}
+
+/* sections */
+section{padding:42px 0;border-top:1px solid var(--line-soft)}
+.eyebrow{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:10px}
+h2{font-size:27px;letter-spacing:-.01em;font-weight:800;margin-bottom:14px}
+section > p{color:var(--text2);max-width:720px;margin-bottom:14px}
+.small{font-size:13px;color:var(--muted)}
+
+/* thesis cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:15px;margin-bottom:6px;color:var(--text)}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .n{font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:8px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--panel2)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{color:var(--text)}
+.tbl .fit{color:var(--text2)}
+.tbl .persona{font-family:var(--mono);font-size:12px;color:var(--teal)}
+
+/* outreach / copy blocks */
+.msg{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.msg .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap}
+.msg .meta .to{color:var(--teal)}
+.msg .body{font-size:14.5px;color:var(--text2);white-space:pre-wrap;line-height:1.62}
+.msg .body b{color:var(--text)}
+
+/* business case */
+.bc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.bc .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bc .box .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.bc .num{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.bc .num.bad{color:var(--bad)} .bc .num.good{color:var(--good)}
+.bc .row{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;border-bottom:1px dashed var(--line-soft)}
+.bc .row:last-child{border-bottom:none}.bc .row span:first-child{color:var(--muted)}
+.bc .row span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* email sequence */
+.seq{margin-top:14px}
+.seq .step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.seq .step:last-child{border-bottom:none}
+.seq .day{font-family:var(--mono);font-size:12px;color:var(--teal);min-width:60px;padding-top:2px}
+.seq .subj{font-weight:700;font-size:14.5px}
+.seq .why{font-size:13px;color:var(--muted)}
+
+.proof{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.proof span{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 11px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 60px;margin-top:20px}
+footer .close{font-size:16px;color:var(--text2);max-width:680px;margin-bottom:18px}
+footer .contact{font-size:14px;color:var(--muted)}
+footer .contact b{color:var(--text)}
+
+@media(max-width:760px){
+  h1{font-size:34px}.cards{grid-template-columns:1fr}.bc{grid-template-columns:1fr}
+  .byline{display:none}.tbl{font-size:13px}.tbl th:nth-child(2),.tbl td:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="ethon-mark" src="ethon-logo.png" alt="ethon" />
+  <div class="divider"></div>
+  <span class="kicker">GTM Teardown</span>
+  <span class="byline">by <b>MSStrategies</b></span>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">Self-initiated · built before applying</span>
+    <h1>I did a slice of the <span class="ac">GTM Manager</span> job before you hired me.</h1>
+    <p class="lede">You said the GTM Manager doesn't need sales experience, just a track record that shows they'll learn the craft fast. Fair. So instead of telling you, here is a real go-to-market teardown for ethon: target accounts, the cold outreach I'd send, a business case, and campaign copy.</p>
+    <p class="honest">Honest framing: I have not closed a B2B deal yet. This is market research from public signals and my own copy. Numbers in the business case are illustrative because I cannot have your data. The thinking is real.</p>
+  </div>
+
+  <section>
+    <div class="eyebrow">The thesis</div>
+    <h2>The hard part isn't the model. It's trust on the shopfloor.</h2>
+    <p>A plant manager has watched vendors over-promise and leave. Ethon's tech is proven (Siemens scaled it across 20 factories for 8-figure savings). So a GTM win is not a feature pitch. It is three moves, run in order.</p>
+    <div class="cards">
+      <div class="card"><div class="n">01</div><h3>Find the pain that bleeds money</h3><p>Quality, scrap and yield are board-level cost lines in precision and process manufacturing. Start where the bleed is biggest.</p></div>
+      <div class="card"><div class="n">02</div><h3>Earn the engineer first</h3><p>Win the process engineer with a specific, quantified insight. When the engineer is sold, you get the plant manager. Then the COO.</p></div>
+      <div class="card"><div class="n">03</div><h3>Turn the problem into a number</h3><p>"Scrap spikes Tuesday nights" becomes "that costs you CHF X a year." A business case closes; a demo does not.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The prospecting engine · output</div>
+    <h2>Target shortlist: DACH manufacturers that fit your ICP</h2>
+    <p>Ranked by public signals of quality/scrap sensitivity and scale, German-speaking-first (where I have the language edge). These are ICP-fit targets, not claimed contacts.</p>
+    <table class="tbl">
+      <tr><th>Company</th><th>Sector / signal</th><th>Why they fit ethon</th><th>Entry persona</th></tr>
+      <tr><td><b>Feintool</b> (CH)</td><td>Fineblanking & forming</td><td class="fit">Tooling and scrap are the core cost. Tiny yield gains compound across high-volume stamping.</td><td class="persona">Head of Production</td></tr>
+      <tr><td><b>Komax</b> (CH)</td><td>Wire-processing machines</td><td class="fit">Quality-critical assembly; variation directly hits warranty and rework cost.</td><td class="persona">Quality / Process Eng.</td></tr>
+      <tr><td><b>maxon</b> (CH)</td><td>Precision drives & motors</td><td class="fit">Micron tolerances; scrap on a precision line is expensive and hard to root-cause manually.</td><td class="persona">Plant Manager</td></tr>
+      <tr><td><b>Georg Fischer</b> (CH)</td><td>Casting & piping</td><td class="fit">Foundry scrap and casting defects are a classic, quantifiable yield problem.</td><td class="persona">Operations VP</td></tr>
+      <tr><td><b>Geberit</b> (CH)</td><td>Sanitary, injection molding</td><td class="fit">High-volume molding; scrap rate swings are real money at their throughput.</td><td class="persona">Process Engineer</td></tr>
+      <tr><td><b>Bystronic</b> (CH)</td><td>Sheet-metal / laser systems</td><td class="fit">Material waste in cutting is visible and board-relevant; strong ROI story.</td><td class="persona">Head of Manufacturing</td></tr>
+      <tr><td><b>Krones</b> (DE)</td><td>Bottling & packaging lines</td><td class="fit">Line efficiency and reject rates are their customers' obsession; they feel it too.</td><td class="persona">Plant / Process lead</td></tr>
+      <tr><td><b>Trumpf</b> (DE)</td><td>Machine tools / laser</td><td class="fit">Precision at scale; quality variance is a measurable cost across plants.</td><td class="persona">Operations</td></tr>
+    </table>
+    <p class="small">Sequencing logic: open with Feintool, Komax and maxon (precision + scrap-heavy + Swiss = fastest trust on a first visit), use the first signed logo as the reference that opens the next.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Cold outreach · copywriting</div>
+    <h2>The messages I'd actually send</h2>
+    <p>Short, specific, value-first, one ask. Leading with your real proof, not adjectives.</p>
+
+    <div class="msg">
+      <div class="meta"><span class="to">To: Head of Production, Feintool</span><span>Channel: LinkedIn / email</span><span>Goal: 20-min call</span></div>
+      <div class="body">Subject: the scrap you can't fully explain on the press lines
+
+Hi [Name],
+
+quick one. On high-volume fineblanking, a 1-point move in scrap rate is real money, but the root cause usually hides between tooling, material batch and machine drift.
+
+Ethon's platform reads how your lines actually behave in real time and tells the process engineer <b>why</b> a deviation happened, not just that it did. Siemens rolled it across 20 plants and booked 8-figure savings.
+
+Worth 20 minutes to see if the same pattern sits on one of your press lines? I'll bring a concrete example, not a generic deck.
+
+MSStrategies</div>
+    </div>
+
+    <div class="msg">
+      <div class="meta"><span class="to">To: Process / Quality Engineer, Komax</span><span>Channel: LinkedIn</span><span>Goal: technical chat</span></div>
+      <div class="body">Hi [Name],
+
+engineer to engineer: most "AI for quality" tools give you a dashboard and leave the root-causing to you. Ethon does the opposite, it correlates the deviation to the sensor signal that drove it, so you start the shift already knowing where to look.
+
+You'd be the one who actually uses it, so I'd rather show you than your VP. 15 minutes, I bring a real example from a similar line?
+
+MSStrategies</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Turn a shopfloor problem into a business case</div>
+    <h2>"Scrap spikes on the night shift" → a number that signs</h2>
+    <p>The exact muscle your role describes. Illustrative figures on a representative line; the method is what matters.</p>
+    <div class="bc">
+      <div class="box">
+        <div class="lbl">The problem, quantified</div>
+        <div class="row"><span>Baseline scrap</span><span>2.1%</span></div>
+        <div class="row"><span>Night-shift spikes (recurring)</span><span>up to 7.0%</span></div>
+        <div class="row"><span>Extra scrapped units / month</span><span>~4,800</span></div>
+        <div class="row"><span>Cost per unit (material + labor)</span><span>CHF 18</span></div>
+        <div class="lbl" style="margin-top:12px">Annual bleed on one line</div>
+        <div class="num bad">~CHF 1.04M</div>
+      </div>
+      <div class="box">
+        <div class="lbl">The ethon case</div>
+        <div class="row"><span>Detectable, recurring signature</span><span>3 of 4 spikes</span></div>
+        <div class="row"><span>Realistic scrap reduction</span><span>40-60%</span></div>
+        <div class="row"><span>Recovered / year (one line)</span><span>CHF 420-620k</span></div>
+        <div class="row"><span>Payback</span><span>&lt; 1 quarter</span></div>
+        <div class="lbl" style="margin-top:12px">The one-line pitch</div>
+        <div class="num good">"One calibration job, paid back in weeks."</div>
+      </div>
+    </div>
+    <p class="small">This is the conversation that moves a skeptical plant manager: not "AI is powerful," but "here is the line, here is the bleed, here is what we recover, here is when."</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Campaign assets · copy &amp; creative</div>
+    <h2>The message layer, demonstrated</h2>
+    <p>A landing hero, a nurture sequence and an ad angle for a "quality &amp; scrap" campaign into precision manufacturing. Built on sales psychology, not buzzwords.</p>
+
+    <div class="msg">
+      <div class="meta"><span class="to">Landing page hero</span></div>
+      <div class="body"><b>Stop paying for scrap you can't explain.</b>
+Ethon reads how your lines actually behave and tells your engineers why quality slips, in real time. Siemens scaled it across 20 plants. See it on your own line.
+[ Book a 20-minute teardown ]   ·   trusted by Siemens, Bosch, Roche, Lindt</div>
+    </div>
+
+    <div class="seq">
+      <div class="step"><div class="day">Email 1<br>Day 0</div><div><div class="subj">The 8-figure number that started this</div><div class="why">Lead with the Siemens proof + the specific pain (unexplained scrap). One CTA: see it on your line.</div></div></div>
+      <div class="step"><div class="day">Email 2<br>Day 3</div><div><div class="subj">Why your dashboards aren't enough</div><div class="why">Reframe: dashboards show that quality slipped; engineers need why. Position ethon as the root-cause layer.</div></div></div>
+      <div class="step"><div class="day">Email 3<br>Day 7</div><div><div class="subj">15 minutes, one of your lines, a real number</div><div class="why">De-risk the ask. No deck, a concrete teardown of one line. Soft deadline to prompt the reply.</div></div></div>
+    </div>
+
+    <div class="msg" style="margin-top:18px">
+      <div class="meta"><span class="to">Ad creative · angle</span></div>
+      <div class="body"><b>Hook:</b> "Your scrap rate has a reason. Your team just can't see it yet."
+<b>Visual:</b> a single production line, one hour highlighted in amber, the rest calm. Caption: the 2 hours that cost you CHF 1M a year.
+<b>CTA:</b> Find the reason → book a line teardown.</div>
+    </div>
+    <div class="proof"><span>real proof used: Siemens · 20 factories · 8-figure savings</span><span>Bosch</span><span>Roche</span><span>Lindt</span></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="close">I haven't sold B2B yet, and I'm not pretending otherwise. This is me showing that I already think like a GTM person, that I can write the copy and build the engine behind it, and that I learn the craft fast. The work, not the words.</div>
+    <div class="contact"><b>MSStrategies</b> · applying for GTM Manager (Zürich) · contactmsstrategies@gmail.com · <a href="https://github.com/msstrategies">github.com/msstrategies</a> · <a href="https://msstrategies.github.io">portfolio</a><br><span class="small">Self-initiated teardown. Not affiliated with EthonAI. Illustrative figures; customer proof is ethon's own public record.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
